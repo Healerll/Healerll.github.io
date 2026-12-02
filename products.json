@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02T15:22:31+07:00",
+  "generated_at": "2026-12-02T15:24:46+07:00",
   "title": "TheHealerTH",
   "subtitle": "รวมพิกัดสินค้าที่รีวิวในคลิป (Shopee)",
   "channel_handle": "@TheHealerTH",
   "public_url": "https://healerll.github.io/",
-  "total_items": 13,
+  "total_items": 12,
   "items": [
     {
       "id": 20,
@@ -41,18 +41,6 @@
       "yt_status": "",
       "fb_post_url": "",
       "thumb_url": "images/item_18.jpg"
-    },
-    {
-      "id": 17,
-      "product_name": "Orsen by Eloop C61T หัวชาร์จเร็ว GaN 65W 4 พอร์ต USB Type C PD QC PPS Adapter Fast Charge",
-      "hook_title_th": "หัวชาร์จเร็ว 65W สี่พอร์ต",
-      "yt_title": "หัวชาร์จเร็ว GaN 65W 4 พอร์ต ชาร์จไวสะใจ พกพาง่าย",
-      "price": "779",
-      "affiliate_url": "https://s.shopee.co.th/8fUNd2Ytga",
-      "yt_shorts_url": "",
-      "yt_status": "",
-      "fb_post_url": "",
-      "thumb_url": "images/item_17.jpg"
     },
     {
       "id": 16,
