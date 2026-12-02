@@ -1,11 +1,35 @@
 {
-  "generated_at": "2026-12-02T15:11:24+07:00",
+  "generated_at": "2026-12-02T15:11:58+07:00",
   "title": "TheHealerTH",
   "subtitle": "รวมพิกัดสินค้าที่รีวิวในคลิป (Shopee)",
   "channel_handle": "@TheHealerTH",
   "public_url": "https://healerll.github.io/",
-  "total_items": 11,
+  "total_items": 13,
   "items": [
+    {
+      "id": 20,
+      "product_name": "Orsen by Eloop C61T หัวชาร์จเร็ว GaN 65W 4 พอร์ต USB Type C PD QC PPS Adapter Fast Charge",
+      "hook_title_th": "",
+      "yt_title": "",
+      "price": "779",
+      "affiliate_url": "https://s.shopee.co.th/3LSrHaB7GV",
+      "yt_shorts_url": "",
+      "yt_status": "",
+      "fb_post_url": "",
+      "thumb_url": ""
+    },
+    {
+      "id": 19,
+      "product_name": "ของขวัญปีใหม่ แก้วเก็บความเย็น สกรีนลาย Happy New Year ใส่ชื่อได้ตามสั่ง ของขวัญแจกปีใหม่ แ…",
+      "hook_title_th": "",
+      "yt_title": "",
+      "price": "269",
+      "affiliate_url": "https://s.shopee.co.th/3VmHTtATvW",
+      "yt_shorts_url": "",
+      "yt_status": "",
+      "fb_post_url": "",
+      "thumb_url": ""
+    },
     {
       "id": 18,
       "product_name": "ของขวัญปีใหม่ แก้วเก็บความเย็น สกรีนลาย Happy New Year ใส่ชื่อได้ตามสั่ง ของขวัญแจกปีใหม่ แ…",
