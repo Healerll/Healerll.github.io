@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-02T14:33:13+07:00",
+  "title": "TheHealerTH",
+  "subtitle": "รวมพิกัดสินค้าที่รีวิวในคลิป (Shopee)",
+  "channel_handle": "@TheHealerTH",
+  "public_url": "https://healerll.github.io/",
+  "total_items": 4,
+  "items": [
+    {
+      "id": 11,
+      "product_name": "Seagull เครื่องบดสับอาหารไร้สาย 250 มล. สีครีม Mini Food Chopper มีดสแตนเลส ทำอาหารเสริมทารก",
+      "hook_title_th": "สับกระเทียมใน 3 วิ",
+      "yt_title": "",
+      "price": "180",
+      "affiliate_url": "https://s.shopee.co.th/70M7tT0jKB",
+      "yt_shorts_url": "https://www.youtube.com/shorts/0OuROUHsW-8",
+      "yt_status": "Posted_YT",
+      "fb_post_url": "",
+      "thumb_url": "images/item_11.jpg"
+    },
+    {
+      "id": 8,
+      "product_name": "แจ็คเก็ตผ้าร่ม กันลม กันแดด กันน้ำ เสื้อแจ็คเก็ตผู้ชาย เนื้อผ้า 2 ชั้น มีฮู้ด มีกระเป๋าหน้า…",
+      "hook_title_th": "แจ็คเก็ตผ้าร่มกันน้ำกันลมใส่สบาย",
+      "yt_title": "",
+      "price": "259",
+      "affiliate_url": "https://s.shopee.co.th/9AQapMxMls",
+      "yt_shorts_url": "",
+      "yt_status": "Queued_YT",
+      "fb_post_url": "",
+      "thumb_url": "images/item_8.jpg"
+    },
+    {
+      "id": 7,
+      "product_name": "B-75#เสื้อแจ็คเก็ตหลายกระเป๋าสไตล์เกาหลีรุ่นใหม่ล่าสุด",
+      "hook_title_th": "แจ็คเก็ตเท่ใส่สบายทุกวัน",
+      "yt_title": "",
+      "price": "356",
+      "affiliate_url": "https://s.shopee.co.th/9Kk11fwjQt",
+      "yt_shorts_url": "",
+      "yt_status": "Queued_YT",
+      "fb_post_url": "",
+      "thumb_url": "images/item_7.jpg"
+    },
+    {
+      "id": 6,
+      "product_name": "TOPSUN เก้าอี้แคมป์ปิ้ง เก้าอี้สนาม 65cm พร้อมกระเป๋าจัดเก็บ ท่ออลูมิเนียมหนา",
+      "hook_title_th": "เก้าอี้แคมป์ปิ้งนั่งสบาย",
+      "yt_title": "",
+      "price": "160",
+      "affiliate_url": "https://s.shopee.co.th/9V3RDyw65u",
+      "yt_shorts_url": "",
+      "yt_status": "Queued_YT",
+      "fb_post_url": "",
+      "thumb_url": "images/item_6.jpg"
+    }
+  ]
+}
