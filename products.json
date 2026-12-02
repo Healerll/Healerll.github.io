@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T19:35:28+07:00",
+  "generated_at": "2026-12-02T22:35:30+07:00",
   "title": "TheHealerTH",
   "subtitle": "รวมพิกัดสินค้าที่รีวิวในคลิป (Shopee)",
   "channel_handle": "@TheHealerTH",
@@ -14,7 +14,7 @@
       "price": "779",
       "affiliate_url": "https://s.shopee.co.th/3LSrHaB7GV",
       "yt_shorts_url": "",
-      "yt_status": "",
+      "yt_status": "Queued_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_20.jpg"
     },
@@ -26,43 +26,43 @@
       "price": "269",
       "affiliate_url": "https://s.shopee.co.th/3VmHTtATvW",
       "yt_shorts_url": "",
-      "yt_status": "",
+      "yt_status": "Queued_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_19.jpg"
     },
     {
       "id": 16,
       "product_name": "Orsen by Eloop EW55 พาวเวอร์แบงก์ 20000mAh Power Bank Magnetic Wireless MagSafe PD 20W แบตส…",
-      "hook_title_th": "แบตสำรองความจุ 20000 มิลลิแอมป์",
+      "hook_title_th": "แปะติดแน่น 20,000mAh ชาร์จไว",
       "yt_title": "พาวเวอร์แบงก์ 20000mAh ชาร์จไร้สายแม่เหล็ก พกพาสะดวก",
       "price": "1.5พัน",
       "affiliate_url": "https://s.shopee.co.th/8VAxQjZX1X",
       "yt_shorts_url": "",
-      "yt_status": "",
+      "yt_status": "Queued_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_16.jpg"
     },
     {
       "id": 15,
       "product_name": "[2 Years Warranty] IRIS OHYAMA ไอริส โอยามะ เครื่องดูดไรฝุ่น กำจัดไรฝุ่น ที่นอน เบาะผ้า รุ่…",
-      "hook_title_th": "กำจัดไรฝุ่นลึก 6 ซม. ใน 3 วิ",
+      "hook_title_th": "ตีฝุ่น 14,000 ครั้ง/นาที",
       "yt_title": "รีวิวเครื่องดูดไรฝุ่นพลังแรงสูง กำจัดไรฝุ่นหมดจดในพริบตา",
       "price": "3.3พัน",
       "affiliate_url": "https://s.shopee.co.th/8KrXEQaAMU",
       "yt_shorts_url": "",
-      "yt_status": "",
+      "yt_status": "Queued_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_15.jpg"
     },
     {
       "id": 14,
       "product_name": "ถังขยะอัตโนมัติ ใช้ถ่าน 50 ลิตร ถังขยะใหญ่ เซ็นเซอร์อัจฉริยะ เปิดฝาเร็วภายใน 0.2 วินาที ซีล…",
-      "hook_title_th": "ถังขยะอัจฉริยะจุ 50 ลิตร",
+      "hook_title_th": "โบกมือปุ๊บ ฝาเปิด 0.2 วิ",
       "yt_title": "รีวิวถังขยะอัตโนมัติ 50 ลิตร เซ็นเซอร์ไว เปิดปิดอัตโนมัติ สะดวกมาก",
       "price": "599",
       "affiliate_url": "https://s.shopee.co.th/8AY727anhR",
       "yt_shorts_url": "",
-      "yt_status": "",
+      "yt_status": "Queued_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_14.jpg"
     },
@@ -74,7 +74,7 @@
       "price": "325",
       "affiliate_url": "https://s.shopee.co.th/80EgpobR2O",
       "yt_shorts_url": "",
-      "yt_status": "",
+      "yt_status": "Queued_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_13.jpg"
     },
@@ -86,7 +86,7 @@
       "price": "598",
       "affiliate_url": "https://s.shopee.co.th/AUw1oPRuxr",
       "yt_shorts_url": "",
-      "yt_status": "",
+      "yt_status": "Queued_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_12.jpg"
     },
@@ -133,8 +133,8 @@
       "yt_title": "",
       "price": "160",
       "affiliate_url": "https://s.shopee.co.th/9V3RDyw65u",
-      "yt_shorts_url": "",
-      "yt_status": "Queued_YT",
+      "yt_shorts_url": "https://www.youtube.com/shorts/Oz2rCJa6vdo",
+      "yt_status": "Posted_YT",
       "fb_post_url": "",
       "thumb_url": "images/item_6.jpg"
     }
