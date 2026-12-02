@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheHealerTH — รวมพิกัดสินค้า</title>
+  <meta name="description" content="รวมพิกัดสินค้าที่รีวิวในคลิป (Shopee)">
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --border: #e7e5e4;
+      --ink: #18181b;
+      --muted: #52525b;
+      --brand: #ee4d2d;
+      --brand-dark: #d73818;
+      --brand-soft: #fff3ef;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", "Sarabun", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 14px 48px;
+    }
+    .hero {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fff6f3 0%, #ffffff 70%);
+      border: 1px solid #fed7cc;
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 4px 16px rgba(24, 24, 27, 0.04);
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(238, 77, 45, 0.25);
+    }
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .handle {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-dark);
+    }
+    .subtitle {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .count-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      border: 1px solid #fed7cc;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 247, 244, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 12px 0 10px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+    .search-box:focus-within {
+      border-color: var(--brand);
+    }
+    .search-box input {
+      border: 0;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      background: transparent;
+      color: var(--ink);
+    }
+    .clear-btn {
+      border: 0;
+      background: #f4f4f5;
+      color: #52525b;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .spotlight-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      font-size: 13px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.04);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card.highlight {
+      border: 2px solid var(--brand);
+      box-shadow: 0 0 0 4px rgba(238, 77, 45, 0.18);
+    }
+    .thumb-wrap {
+      position: relative;
+      background: #fff;
+      aspect-ratio: 1 / 1;
+      border-bottom: 1px solid #f4f4f5;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .code-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(24, 24, 27, 0.88);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .yt-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(225, 29, 72, 0.92);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 12px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 7px;
+    }
+    .hook {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      line-height: 1.35;
+    }
+    .title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ok);
+    }
+    .actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px 12px;
+      border-radius: 12px;
+      transition: background 0.14s ease;
+    }
+    .btn-buy:hover {
+      background: var(--brand-dark);
+    }
+    .btn-video {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .empty {
+      text-align: center;
+      padding: 42px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      font-size: 14px;
+    }
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: #71717a;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand-row">
+          <div class="avatar">TH</div>
+          <div>
+            <h1 id="bio-title">TheHealerTH</h1>
+            <div id="bio-handle" class="handle">@TheHealerTH</div>
+          </div>
+        </div>
+        <span id="bio-count" class="count-pill">4 สินค้าในรายการ</span>
+      </div>
+      <p id="bio-subtitle" class="subtitle">รวมพิกัดสินค้าที่รีวิวในคลิป (Shopee)</p>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input id="search-input" type="search" placeholder="พิมพ์รหัส เช่น #11, 11 หรือชื่อสินค้า..." autocomplete="off">
+        <button id="clear-search" type="button" class="clear-btn">ล้าง</button>
+      </div>
+      <div class="filter-row">
+        <button id="filter-all" type="button" class="pill active">ทั้งหมด</button>
+        <button id="filter-yt" type="button" class="pill">มีคลิป YouTube Shorts</button>
+      </div>
+    </div>
+
+    <div id="spotlight-banner" class="spotlight-banner">
+      <span id="spotlight-text"></span>
+      <button id="spotlight-reset" type="button" class="pill">ดูทั้งหมด</button>
+    </div>
+
+    <main id="product-grid" class="grid"></main>
+    <div id="empty-state" class="empty" style="display:none;">ไม่พบสินค้าที่ค้นหา ลองล้างคำค้นหาหรือตรวจสอบรหัส #ID อีกครั้ง</div>
+
+    <footer class="footer">
+      <span id="updated-at"></span> · กดปุ่มสีส้มเพื่อเปิดหน้าสินค้า Shopee โดยตรง
+    </footer>
+  </div>
+
+  <script id="bio-initial-data" type="application/json">{"generated_at": "2026-12-02T14:33:13+07:00", "title": "TheHealerTH", "subtitle": "รวมพิกัดสินค้าที่รีวิวในคลิป (Shopee)", "channel_handle": "@TheHealerTH", "public_url": "https://healerll.github.io/", "total_items": 4, "items": [{"id": 11, "product_name": "Seagull เครื่องบดสับอาหารไร้สาย 250 มล. สีครีม Mini Food Chopper มีดสแตนเลส ทำอาหารเสริมทารก", "hook_title_th": "สับกระเทียมใน 3 วิ", "yt_title": "", "price": "180", "affiliate_url": "https://s.shopee.co.th/70M7tT0jKB", "yt_shorts_url": "https://www.youtube.com/shorts/0OuROUHsW-8", "yt_status": "Posted_YT", "fb_post_url": "", "thumb_url": "images/item_11.jpg"}, {"id": 8, "product_name": "แจ็คเก็ตผ้าร่ม กันลม กันแดด กันน้ำ เสื้อแจ็คเก็ตผู้ชาย เนื้อผ้า 2 ชั้น มีฮู้ด มีกระเป๋าหน้า…", "hook_title_th": "แจ็คเก็ตผ้าร่มกันน้ำกันลมใส่สบาย", "yt_title": "", "price": "259", "affiliate_url": "https://s.shopee.co.th/9AQapMxMls", "yt_shorts_url": "", "yt_status": "Queued_YT", "fb_post_url": "", "thumb_url": "images/item_8.jpg"}, {"id": 7, "product_name": "B-75#เสื้อแจ็คเก็ตหลายกระเป๋าสไตล์เกาหลีรุ่นใหม่ล่าสุด", "hook_title_th": "แจ็คเก็ตเท่ใส่สบายทุกวัน", "yt_title": "", "price": "356", "affiliate_url": "https://s.shopee.co.th/9Kk11fwjQt", "yt_shorts_url": "", "yt_status": "Queued_YT", "fb_post_url": "", "thumb_url": "images/item_7.jpg"}, {"id": 6, "product_name": "TOPSUN เก้าอี้แคมป์ปิ้ง เก้าอี้สนาม 65cm พร้อมกระเป๋าจัดเก็บ ท่ออลูมิเนียมหนา", "hook_title_th": "เก้าอี้แคมป์ปิ้งนั่งสบาย", "yt_title": "", "price": "160", "affiliate_url": "https://s.shopee.co.th/9V3RDyw65u", "yt_shorts_url": "", "yt_status": "Queued_YT", "fb_post_url": "", "thumb_url": "images/item_6.jpg"}]}</script>
+  <script>
+    (function () {
+      const initialEl = document.getElementById("bio-initial-data");
+      let store = { items: [], total_items: 0, generated_at: "" };
+      try {
+        store = JSON.parse(initialEl.textContent || "{}");
+      } catch (_e) {}
+
+      let filterMode = "all";
+      let searchQuery = "";
+      let deepLinkId = null;
+
+      function readDeepLinkId() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qId = params.get("id");
+          if (qId && /^\d+$/.test(qId.trim())) return Number(qId.trim());
+          const h = (window.location.hash || "").replace(/^#/, "").trim();
+          if (h && /^\d+$/.test(h)) return Number(h);
+        } catch (_e) {}
+        return null;
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fallbackSvg(code) {
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='#fff5f2'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='44' fill='#ee4d2d'>#${code}</text></svg>`;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function render() {
+        const items = Array.isArray(store.items) ? store.items : [];
+        const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
+        const filtered = items.filter((item) => {
+          if (filterMode === "yt" && !item.yt_shorts_url && item.yt_status !== "Posted_YT") {
+            return false;
+          }
+          if (!q) return true;
+          const idMatch = String(item.id) === q || (`#${item.id}`).includes(q);
+          const hay = `${item.product_name || ""} ${item.hook_title_th || ""} ${item.yt_title || ""}`.toLowerCase();
+          return idMatch || hay.includes(q);
+        });
+
+        // If deep-link id exists and no search filter hides it, bring it first
+        if (deepLinkId !== null) {
+          filtered.sort((a, b) => (a.id === deepLinkId ? -1 : b.id === deepLinkId ? 1 : 0));
+        }
+
+        const grid = document.getElementById("product-grid");
+        const empty = document.getElementById("empty-state");
+        const countEl = document.getElementById("bio-count");
+        const updatedEl = document.getElementById("updated-at");
+        const bannerEl = document.getElementById("spotlight-banner");
+        const bannerText = document.getElementById("spotlight-text");
+
+        if (countEl) countEl.textContent = `${filtered.length} สินค้าในรายการ`;
+        if (updatedEl && store.generated_at) {
+          updatedEl.textContent = `อัปเดตล่าสุด ${store.generated_at.slice(0, 16).replace("T", " ")}`;
+        }
+        if (bannerEl && bannerText) {
+          if (deepLinkId !== null && filtered.some((x) => x.id === deepLinkId)) {
+            bannerEl.style.display = "flex";
+            bannerText.textContent = `กำลังแสดงพิกัดสินค้าที่ตรงกับรหัส #${deepLinkId}`;
+          } else {
+            bannerEl.style.display = "none";
+          }
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+
+        grid.innerHTML = filtered
+          .map((item) => {
+            const isHi = deepLinkId !== null && item.id === deepLinkId;
+            const imgSrc = item.thumb_url || item.thumb_data_uri || fallbackSvg(item.id);
+            const fallback = item.thumb_data_uri || fallbackSvg(item.id);
+            const hookHtml = item.hook_title_th ? `<div class="hook">${esc(item.hook_title_th)}</div>` : "";
+            const priceHtml = item.price ? `<div class="price">${esc(item.price)}</div>` : "";
+            const ytBadge = item.yt_shorts_url ? `<span class="yt-badge">YouTube Shorts</span>` : "";
+            const ytBtn = item.yt_shorts_url
+              ? `<a class="btn-video" href="${esc(item.yt_shorts_url)}" target="_blank" rel="noopener noreferrer">▶ ดูคลิปที่รีวิว</a>`
+              : "";
+            return `
+              <article id="item-${item.id}" class="card${isHi ? " highlight" : ""}">
+                <div class="thumb-wrap">
+                  <img src="${esc(imgSrc)}" alt="${esc(item.product_name)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallback)}';">
+                  <span class="code-badge">#${item.id}</span>
+                  ${ytBadge}
+                </div>
+                <div class="card-body">
+                  ${hookHtml}
+                  <h2 class="title">${esc(item.product_name)}</h2>
+                  ${priceHtml}
+                  <div class="actions">
+                    <a class="btn-buy" href="${esc(item.affiliate_url)}" target="_blank" rel="noopener noreferrer">🛒 ไปหน้าสินค้า Shopee</a>
+                    ${ytBtn}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search");
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value || "";
+        deepLinkId = null;
+        clearBtn.style.display = searchQuery ? "inline-block" : "none";
+        render();
+      });
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        deepLinkId = null;
+        clearBtn.style.display = "none";
+        render();
+      });
+
+      document.getElementById("filter-all").addEventListener("click", (e) => {
+        filterMode = "all";
+        e.currentTarget.classList.add("active");
+        document.getElementById("filter-yt").classList.remove("active");
+        render();
+      });
+      document.getElementById("filter-yt").addEventListener("click", (e) => {
+        filterMode = "yt";
+        e.currentTarget.classList.add("active");
+        document.getElementById("filter-all").classList.remove("active");
+        render();
+      });
+      document.getElementById("spotlight-reset").addEventListener("click", () => {
+        deepLinkId = null;
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        render();
+      });
+      window.addEventListener("hashchange", () => {
+        deepLinkId = readDeepLinkId();
+        render();
+      });
+
+      deepLinkId = readDeepLinkId();
+      render();
+
+      // Refresh dynamically from products.json in case CDN/browser cached index.html
+      fetch("products.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((fresh) => {
+          if (fresh && Array.isArray(fresh.items)) {
+            store = fresh;
+            render();
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>
